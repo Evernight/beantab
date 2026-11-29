@@ -37,7 +37,8 @@ class BeantabFileManager:
         self.ledger = ledger
 
     def _filename_for_balance(self, account: str, currency: str, date: str) -> str:
-        return f"balances/balances-{date}.bean"
+        basepath = os.path.dirname(self.ledger.beancount_file_path)
+        return os.path.join(basepath, "balances", f"balances-{date}.bean")
 
     def _generate_balance_entry(self, modified_cell: ModifiedCellData) -> str:
         # balance-ext format: date custom "balance-ext" [balance_type] account amount currency
